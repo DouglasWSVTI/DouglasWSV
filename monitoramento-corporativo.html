@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Monitoramento Corporativo</title>
+    <title>Monitoramento Corporativo | CFTV</title>
 
     <link rel="stylesheet" href="style.css">
 
@@ -59,9 +59,12 @@
                 inset 0 0 1px rgba(255, 255, 255, .2);
         }
 
+        /* Glow */
+
         .container-projeto::before {
             content: "";
             position: absolute;
+
             top: -150px;
             right: -150px;
 
@@ -71,10 +74,12 @@
             background: rgba(139, 92, 246, .08);
 
             border-radius: 50%;
+
             filter: blur(120px);
 
             pointer-events: none;
         }
+
 
         /* =========================
            TÍTULO PRINCIPAL
@@ -82,6 +87,7 @@
 
         .container-projeto h1 {
             position: relative;
+
             z-index: 1;
 
             font-size: 3.5rem;
@@ -101,6 +107,7 @@
 
             width: 100%;
             max-width: 845px;
+
             height: 4px;
 
             margin-top: 15px;
@@ -115,12 +122,14 @@
                 );
         }
 
+
         /* =========================
            STATUS
         ========================== */
 
         .status-projeto {
             display: flex;
+
             flex-wrap: wrap;
 
             gap: 15px;
@@ -134,7 +143,8 @@
             border: 1px solid #8b5cf6;
             border-radius: 30px;
 
-            background: rgba(139, 92, 246, .10);
+            background:
+                rgba(139, 92, 246, .10);
 
             transition: all .3s ease;
         }
@@ -142,11 +152,13 @@
         .status-projeto span:hover {
             transform: translateY(-3px);
 
-            background: rgba(139, 92, 246, .15);
+            background:
+                rgba(139, 92, 246, .15);
 
             box-shadow:
                 0 0 15px rgba(139, 92, 246, .5);
         }
+
 
         /* =========================
            OBJETIVO
@@ -156,6 +168,7 @@
             width: 55%;
 
             padding: 25px;
+
             margin-top: 25px;
 
             background:
@@ -184,6 +197,7 @@
                 0 0 50px rgba(139, 92, 246, .05);
         }
 
+
         /* =========================
            TÍTULOS DAS SEÇÕES
         ========================== */
@@ -194,15 +208,18 @@
             color: #c084fc;
 
             margin-top: 40px;
+
             padding-left: 15px;
 
             border-left:
                 4px solid #8b5cf6;
 
             font-size: 1.8rem;
+
             font-weight: 800;
 
             letter-spacing: 1px;
+
             text-transform: uppercase;
 
             text-shadow:
@@ -250,6 +267,7 @@
                 );
         }
 
+
         /* =========================
            TEXTOS
         ========================== */
@@ -266,13 +284,17 @@
             color: #d8d8d8;
         }
 
+
         /* =========================
            ATIVIDADES
         ========================== */
 
         .container-projeto ul {
             list-style: none;
+
             padding-left: 0;
+
+            margin-top: 20px;
         }
 
         .container-projeto li {
@@ -287,6 +309,7 @@
             border-radius: 15px;
 
             padding: 15px 20px;
+
             margin-bottom: 12px;
 
             line-height: 1.8;
@@ -306,12 +329,14 @@
                 0 0 15px rgba(139, 92, 246, .1);
         }
 
+
         /* =========================
            TECNOLOGIAS
         ========================== */
 
         .techs {
             display: flex;
+
             flex-wrap: wrap;
 
             gap: 12px;
@@ -327,6 +352,7 @@
             border-radius: 25px;
 
             font-size: .9rem;
+
             font-weight: 600;
 
             transition: all .3s ease;
@@ -339,6 +365,7 @@
                 0 0 10px rgba(139, 92, 246, .5);
         }
 
+
         /* =========================
            GALERIA
         ========================== */
@@ -347,11 +374,13 @@
             position: absolute;
 
             right: 230px;
+
             top: 100px;
 
             color: #8b5cf6;
 
             font-size: 1.5rem;
+
             font-weight: 800;
 
             letter-spacing: 1px;
@@ -365,6 +394,7 @@
             position: absolute;
 
             right: 80px;
+
             top: 180px;
 
             display: grid;
@@ -421,6 +451,7 @@
                 0 0 25px rgba(139, 92, 246, .7);
         }
 
+
         /* =========================
            BOTÃO VOLTAR
         ========================== */
@@ -442,12 +473,13 @@
             text-decoration: none;
 
             font-weight: 700;
+
             letter-spacing: 1px;
+
+            transition: .3s ease;
 
             box-shadow:
                 0 0 15px rgba(139, 92, 246, .15);
-
-            transition: .3s ease;
         }
 
         .btn-voltar:hover {
@@ -460,6 +492,7 @@
                 0 0 30px rgba(139, 92, 246, .5);
         }
 
+
         /* =========================
            RESPONSIVIDADE
         ========================== */
@@ -468,6 +501,7 @@
 
             .titulo-galeria {
                 position: static;
+
                 margin-top: 40px;
             }
 
@@ -477,6 +511,7 @@
                 width: fit-content;
 
                 margin-top: 20px;
+
                 margin-bottom: 30px;
             }
 
@@ -484,6 +519,7 @@
                 width: 100%;
             }
         }
+
 
         @media (max-width: 700px) {
 
@@ -544,7 +580,7 @@
              TÍTULO
         ========================== -->
 
-        <h1>📡 Monitoramento Corporativo</h1>
+        <h1>📹 Monitoramento Corporativo | CFTV</h1>
 
 
         <!-- =========================
@@ -561,7 +597,7 @@
 
                 <img
                     src="img/Projetos/img1.jpeg"
-                    alt="Monitoramento da infraestrutura"
+                    alt="Sistema de monitoramento CFTV"
                 >
 
             </a>
@@ -571,7 +607,7 @@
 
                 <img
                     src="img/Projetos/img2.jpeg"
-                    alt="Painel de monitoramento"
+                    alt="Câmeras de monitoramento"
                 >
 
             </a>
@@ -581,7 +617,7 @@
 
                 <img
                     src="img/Projetos/img3.jpeg"
-                    alt="Monitoramento de servidores"
+                    alt="Central de monitoramento CFTV"
                 >
 
             </a>
@@ -607,165 +643,6 @@
 
             <span>✅ Concluído</span>
 
-            <span>🏢 Ambiente Corporativo</span>
+            <span>📹 CFTV</span>
 
-            <span>📡 Monitoramento de Infraestrutura</span>
-
-        </div>
-
-
-        <!-- =========================
-             OBJETIVO
-        ========================== -->
-
-        <div class="secao-projeto">
-
-            <h2>🎯 OBJETIVO</h2>
-
-            <p>
-                O objetivo deste projeto foi melhorar o acompanhamento da
-                infraestrutura de TI da empresa, permitindo identificar com
-                mais rapidez falhas, indisponibilidades e possíveis problemas
-                nos equipamentos e serviços.
-            </p>
-
-            <p>
-                O monitoramento foi organizado de forma centralizada,
-                facilitando o acompanhamento de servidores, equipamentos de
-                rede, serviços e sistemas importantes para o funcionamento
-                do ambiente corporativo.
-            </p>
-
-            <p>
-                Com isso, a equipe de TI passou a ter maior visibilidade do
-                ambiente e melhores condições para atuar de forma preventiva,
-                reduzindo o impacto de possíveis falhas nas operações da empresa.
-            </p>
-
-        </div>
-
-
-        <!-- =========================
-             ATIVIDADES REALIZADAS
-        ========================== -->
-
-        <h2>📋 ATIVIDADES REALIZADAS</h2>
-
-        <ul>
-
-            <li>
-                Monitoramento de servidores e serviços corporativos
-            </li>
-
-            <li>
-                Monitoramento de equipamentos e ativos de rede
-            </li>
-
-            <li>
-                Acompanhamento da disponibilidade dos equipamentos
-            </li>
-
-            <li>
-                Configuração e acompanhamento de alertas
-            </li>
-
-            <li>
-                Identificação de falhas e indisponibilidades
-            </li>
-
-            <li>
-                Análise de desempenho da infraestrutura
-            </li>
-
-            <li>
-                Acompanhamento do consumo de recursos dos servidores
-            </li>
-
-            <li>
-                Verificação da disponibilidade dos principais serviços
-            </li>
-
-            <li>
-                Criação e organização de painéis de monitoramento
-            </li>
-
-            <li>
-                Atuação preventiva na identificação de possíveis problemas
-            </li>
-
-        </ul>
-
-
-        <!-- =========================
-             TECNOLOGIAS
-        ========================== -->
-
-        <h2>🛠️ TECNOLOGIAS UTILIZADAS</h2>
-
-        <div class="techs">
-
-            <span>Zabbix</span>
-
-            <span>Grafana</span>
-
-            <span>Veeam</span>
-
-            <span>Windows Server</span>
-
-            <span>Linux</span>
-
-            <span>VMware</span>
-
-            <span>SNMP</span>
-
-            <span>ICMP</span>
-
-            <span>Monitoramento de Rede</span>
-
-            <span>Dashboards</span>
-
-            <span>Alertas</span>
-
-        </div>
-
-
-        <!-- =========================
-             RESULTADO
-        ========================== -->
-
-        <h2>📈 RESULTADO</h2>
-
-        <p>
-            O projeto proporcionou uma visão mais ampla e centralizada da
-            infraestrutura de TI, facilitando o acompanhamento dos principais
-            servidores, equipamentos, serviços e recursos utilizados pela empresa.
-        </p>
-
-        <p>
-            Através dos painéis de monitoramento e alertas, tornou-se possível
-            identificar problemas com maior rapidez e acompanhar o comportamento
-            do ambiente antes que determinadas falhas causassem impactos maiores.
-        </p>
-
-        <p>
-            Como resultado, a equipe de TI passou a contar com informações mais
-            claras para auxiliar na identificação de incidentes, manutenção dos
-            equipamentos e tomada de decisões, contribuindo para um ambiente mais
-            estável, disponível e confiável.
-        </p>
-
-
-        <!-- =========================
-             BOTÃO VOLTAR
-        ========================== -->
-
-        <a href="index.html" class="btn-voltar">
-            ← Voltar ao Portfólio
-        </a>
-
-
-    </div>
-
-</body>
-
-</html>
+            <span>🏢 Monitoramento Corporativo</
