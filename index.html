@@ -280,17 +280,31 @@
         color: #a78bfa;
     }
 
-    .footer-copyright {
-        margin: 0;
-        color: #b4b4bc;
-        font-size: 12px;
-    }
+  .footer-copyright {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    margin: 0;
+    padding: 8px 10px;
+
+    background-color: #202020;
+    color: #b4b4bc;
+
+    text-align: center;
+    font-size: 12px;
+
+    border-top: 1px solid #8b5cf6;
+
+    z-index: 9999;
+}
 
     @media (max-width: 768px) {
-        .class_footer {
-            margin-top: 40px;
-            padding: 24px 20px 14px;
-        }
+    .class_footer {
+        margin-top: 40px;
+        padding: 24px 20px 14px;
+    }
 
         .footer-titulo {
             margin-bottom: 16px;
