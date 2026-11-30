@@ -1,1 +1,912 @@
 
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FortiGate e Segurança Perimetral</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1e1e1e;
+            margin: 0;
+            padding: 30px;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        /* =========================
+           CONTAINER PRINCIPAL
+        ========================== */
+
+        .container-projeto {
+            width: 95%;
+            max-width: 1800px;
+            min-height: 90vh;
+
+            margin: auto;
+            padding: 50px;
+
+            position: relative;
+            overflow: hidden;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(139, 92, 246, .08),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at bottom left,
+                    rgba(139, 92, 246, .05),
+                    transparent 25%
+                ),
+                #2b2b2b;
+
+            border: 2px solid #8b5cf6;
+            border-radius: 25px;
+
+            box-shadow:
+                0 0 25px rgba(139, 92, 246, .25),
+                0 0 60px rgba(139, 92, 246, .08),
+                inset 0 0 1px rgba(255, 255, 255, .2);
+        }
+
+        .container-projeto::before {
+            content: "";
+            position: absolute;
+
+            top: -150px;
+            right: -150px;
+
+            width: 500px;
+            height: 500px;
+
+            background: rgba(139, 92, 246, .08);
+
+            border-radius: 50%;
+            filter: blur(120px);
+
+            pointer-events: none;
+        }
+
+        /* =========================
+           TITULO
+        ========================== */
+
+        .container-projeto h1 {
+            position: relative;
+            z-index: 2;
+
+            margin-top: 0;
+            margin-bottom: 30px;
+
+            font-size: 3.5rem;
+            font-weight: 800;
+
+            text-shadow:
+                0 0 15px rgba(139, 92, 246, .4),
+                0 0 30px rgba(139, 92, 246, .2);
+        }
+
+        .container-projeto h1::after {
+            content: "";
+            display: block;
+
+            width: 100%;
+            max-width: 845px;
+            height: 4px;
+
+            margin-top: 15px;
+
+            border-radius: 20px;
+
+            background: linear-gradient(
+                90deg,
+                #8b5cf6,
+                #a855f7
+            );
+        }
+
+        /* =========================
+           STATUS
+        ========================== */
+
+        .status-projeto {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 15px;
+
+            margin-bottom: 40px;
+        }
+
+        .status-projeto span {
+            padding: 10px 18px;
+
+            border: 1px solid #8b5cf6;
+            border-radius: 30px;
+
+            background: rgba(139, 92, 246, .1);
+
+            transition: all .3s ease;
+        }
+
+        .status-projeto span:hover {
+            transform: translateY(-3px);
+
+            background: rgba(139, 92, 246, .15);
+
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .5);
+        }
+
+        /* =========================
+           GALERIA
+        ========================== */
+
+        .titulo-galeria {
+            position: absolute;
+            z-index: 3;
+
+            right: 230px;
+            top: 100px;
+
+            margin: 0;
+
+            color: #8b5cf6;
+
+            font-size: 1.5rem;
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            text-shadow:
+                0 0 10px rgba(139, 92, 246, .4),
+                0 0 20px rgba(139, 92, 246, .2);
+        }
+
+        .galeria-projeto {
+            position: absolute;
+            z-index: 3;
+
+            right: 80px;
+            top: 180px;
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 15px;
+
+            padding: 15px;
+
+            border: 1px solid rgba(139, 92, 246, .2);
+            border-radius: 20px;
+
+            background: rgba(255, 255, 255, .02);
+
+            backdrop-filter: blur(5px);
+        }
+
+        .galeria-projeto a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .galeria-projeto img {
+            display: block;
+
+            width: 220px;
+            height: 140px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+            border: 2px solid #8b5cf6;
+
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .3);
+
+            cursor: zoom-in;
+
+            transition: all .4s ease;
+        }
+
+        .galeria-projeto img:hover {
+            transform: scale(1.05);
+
+            border-color: #a855f7;
+
+            box-shadow:
+                0 0 25px rgba(139, 92, 246, .7);
+        }
+
+        /* =========================
+           OBJETIVO
+        ========================== */
+
+        .secao-projeto {
+            position: relative;
+            z-index: 2;
+
+            width: 55%;
+
+            padding: 25px;
+            margin-top: 25px;
+
+            background: linear-gradient(
+                135deg,
+                rgba(139, 92, 246, .04),
+                rgba(255, 255, 255, .01)
+            );
+
+            border: 1px solid rgba(139, 92, 246, .25);
+            border-radius: 20px;
+
+            transition: all .3s ease;
+        }
+
+        .secao-projeto:hover {
+            transform: translateY(-3px);
+
+            border-color: rgba(139, 92, 246, .5);
+
+            box-shadow:
+                0 0 25px rgba(139, 92, 246, .15);
+        }
+
+        /* =========================
+           TITULOS DAS SECOES
+        ========================== */
+
+        .container-projeto h2 {
+            position: relative;
+            z-index: 2;
+
+            color: #c084fc;
+
+            margin-top: 40px;
+
+            padding-left: 15px;
+
+            border-left: 4px solid #8b5cf6;
+
+            font-size: 1.8rem;
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            text-shadow:
+                0 0 10px rgba(139, 92, 246, .4);
+        }
+
+        .container-projeto h2::before {
+            content: "";
+
+            position: absolute;
+
+            left: -20px;
+            top: 50%;
+
+            width: 8px;
+            height: 8px;
+
+            transform: translateY(-50%);
+
+            border-radius: 50%;
+
+            background: #8b5cf6;
+
+            box-shadow:
+                0 0 12px #8b5cf6;
+        }
+
+        .container-projeto h2::after {
+            content: "";
+
+            display: block;
+
+            width: 80px;
+            height: 3px;
+
+            margin-top: 10px;
+
+            border-radius: 30px;
+
+            background: linear-gradient(
+                90deg,
+                #8b5cf6,
+                #c084fc
+            );
+        }
+
+        /* =========================
+           TEXTOS
+        ========================== */
+
+        .container-projeto p {
+            position: relative;
+            z-index: 2;
+
+            color: #d8d8d8;
+
+            font-size: 1.08rem;
+
+            line-height: 2;
+
+            letter-spacing: .3px;
+
+            text-align: justify;
+        }
+
+        /* =========================
+           ATIVIDADES
+        ========================== */
+
+        .container-projeto ul {
+            position: relative;
+            z-index: 2;
+
+            list-style: none;
+
+            padding-left: 0;
+
+            margin-top: 20px;
+        }
+
+        .container-projeto li {
+            color: #d1d5db;
+
+            background: rgba(255, 255, 255, .03);
+
+            border: 1px solid rgba(139, 92, 246, .15);
+            border-radius: 15px;
+
+            padding: 15px 20px;
+
+            margin-bottom: 12px;
+
+            line-height: 1.8;
+
+            transition: .3s ease;
+        }
+
+        .container-projeto li:hover {
+            color: white;
+
+            transform: translateX(5px);
+
+            border-color: rgba(139, 92, 246, .4);
+
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .1);
+        }
+
+        /* =========================
+           TECNOLOGIAS
+        ========================== */
+
+        .techs {
+            position: relative;
+            z-index: 2;
+
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 20px;
+        }
+
+        .techs span {
+            background: #8b5cf6;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            font-size: .9rem;
+            font-weight: 600;
+
+            transition: all .3s ease;
+        }
+
+        .techs span:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 10px rgba(139, 92, 246, .5);
+        }
+
+        /* =========================
+           BOTAO VOLTAR
+        ========================== */
+
+        .btn-voltar {
+            position: relative;
+            z-index: 2;
+
+            display: inline-block;
+
+            margin-top: 40px;
+
+            padding: 14px 25px;
+
+            border: 2px solid #8b5cf6;
+            border-radius: 30px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 700;
+            letter-spacing: 1px;
+
+            transition: .3s ease;
+
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .15);
+        }
+
+        .btn-voltar:hover {
+            background: #8b5cf6;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 15px #8b5cf6,
+                0 0 30px rgba(139, 92, 246, .5);
+        }
+
+        /* =========================
+           NOTEBOOK
+        ========================== */
+
+        @media (max-width: 1200px) {
+
+            .container-projeto {
+                width: 100%;
+                padding: 40px;
+            }
+
+            .titulo-galeria {
+                position: relative;
+
+                right: auto;
+                top: auto;
+
+                margin-top: 40px;
+                margin-bottom: 20px;
+            }
+
+            .galeria-projeto {
+                position: relative;
+
+                right: auto;
+                top: auto;
+
+                width: fit-content;
+
+                margin-bottom: 35px;
+            }
+
+            .secao-projeto {
+                width: 100%;
+            }
+        }
+
+        /* =========================
+           TABLET
+        ========================== */
+
+        @media (max-width: 768px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .container-projeto {
+                width: 100%;
+
+                padding: 30px 25px;
+
+                border-radius: 20px;
+            }
+
+            .container-projeto h1 {
+                font-size: 2.3rem;
+            }
+
+            .container-projeto h2 {
+                font-size: 1.4rem;
+            }
+
+            .container-projeto p {
+                font-size: 1rem;
+
+                line-height: 1.8;
+
+                text-align: left;
+            }
+
+            .galeria-projeto {
+                width: 100%;
+
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            .galeria-projeto img {
+                width: 100%;
+
+                height: auto;
+
+                aspect-ratio: 16 / 10;
+            }
+
+            .secao-projeto {
+                width: 100%;
+            }
+        }
+
+        /* =========================
+           CELULAR
+        ========================== */
+
+        @media (max-width: 520px) {
+
+            body {
+                padding: 8px;
+            }
+
+            .container-projeto {
+                width: 100%;
+                min-height: auto;
+
+                padding: 22px 15px;
+
+                border-radius: 15px;
+            }
+
+            .container-projeto h1 {
+                font-size: 1.7rem;
+
+                line-height: 1.25;
+            }
+
+            .container-projeto h1::after {
+                width: 100%;
+            }
+
+            .status-projeto {
+                gap: 8px;
+
+                margin-bottom: 25px;
+            }
+
+            .status-projeto span {
+                padding: 8px 12px;
+
+                font-size: .85rem;
+            }
+
+            .titulo-galeria {
+                font-size: 1.25rem;
+
+                margin-top: 30px;
+            }
+
+            .galeria-projeto {
+                width: 100%;
+
+                grid-template-columns: 1fr;
+
+                gap: 12px;
+
+                padding: 10px;
+            }
+
+            .galeria-projeto img {
+                width: 100%;
+
+                height: auto;
+
+                aspect-ratio: 16 / 9;
+            }
+
+            .secao-projeto {
+                width: 100%;
+
+                padding: 18px;
+            }
+
+            .container-projeto h2 {
+                font-size: 1.2rem;
+
+                margin-top: 30px;
+            }
+
+            .container-projeto h2::before {
+                display: none;
+            }
+
+            .container-projeto p {
+                font-size: .95rem;
+
+                line-height: 1.7;
+
+                text-align: left;
+            }
+
+            .container-projeto li {
+                padding: 12px 15px;
+
+                font-size: .95rem;
+            }
+
+            .techs {
+                gap: 8px;
+            }
+
+            .techs span {
+                padding: 8px 12px;
+
+                font-size: .8rem;
+            }
+
+            .btn-voltar {
+                width: 100%;
+
+                text-align: center;
+
+                margin-top: 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container-projeto">
+
+        <!-- TITULO -->
+
+        <h1>🛡️ FortiGate e Segurança Perimetral</h1>
+
+
+        <!-- GALERIA -->
+
+        <h3 class="titulo-galeria">
+            📸 Galeria do Projeto
+        </h3>
+
+        <div class="galeria-projeto">
+
+            <a href="img/Projetos/img1.jpeg" target="_blank">
+                <img
+                    src="img/Projetos/img1.jpeg"
+                    alt="Administração do firewall FortiGate"
+                >
+            </a>
+
+            <a href="img/Projetos/img2.jpeg" target="_blank">
+                <img
+                    src="img/Projetos/img2.jpeg"
+                    alt="Políticas de segurança FortiGate"
+                >
+            </a>
+
+            <a href="img/Projetos/img3.jpeg" target="_blank">
+                <img
+                    src="img/Projetos/img3.jpeg"
+                    alt="Configuração de rede FortiGate"
+                >
+            </a>
+
+            <a href="img/Projetos/img4.jpeg" target="_blank">
+                <img
+                    src="img/Projetos/img4.jpeg"
+                    alt="Segurança perimetral FortiGate"
+                >
+            </a>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="status-projeto">
+
+            <span>✅ Ambiente em Produção</span>
+
+            <span>🏢 Ambiente Corporativo</span>
+
+            <span>🛡️ Segurança de Rede</span>
+
+        </div>
+
+
+        <!-- OBJETIVO -->
+
+        <div class="secao-projeto">
+
+            <h2>🎯 OBJETIVO</h2>
+
+            <p>
+                O objetivo deste projeto foi aprimorar a segurança e o controle
+                da rede corporativa através da configuração e administração
+                de firewalls FortiGate.
+            </p>
+
+            <p>
+                O trabalho envolveu a organização das regras de acesso,
+                configuração de objetos de rede e controle da comunicação
+                entre diferentes redes e ambientes da empresa.
+            </p>
+
+            <p>
+                As configurações foram realizadas buscando manter a segurança
+                da infraestrutura sem comprometer o funcionamento dos sistemas,
+                equipamentos e serviços utilizados pelos usuários.
+            </p>
+
+            <p>
+                A administração do ambiente também teve como objetivo facilitar
+                futuras alterações e manutenções, mantendo as configurações
+                do firewall organizadas e adequadas às necessidades da
+                infraestrutura corporativa.
+            </p>
+
+        </div>
+
+
+        <!-- ATIVIDADES -->
+
+        <h2>📋 ATIVIDADES REALIZADAS</h2>
+
+        <ul>
+
+            <li>
+                Administração e configuração de firewalls FortiGate
+            </li>
+
+            <li>
+                Criação e manutenção de políticas de firewall
+            </li>
+
+            <li>
+                Criação e organização de objetos de rede
+            </li>
+
+            <li>
+                Configuração de grupos de endereços e dispositivos
+            </li>
+
+            <li>
+                Configuração e ajuste de regras de acesso
+            </li>
+
+            <li>
+                Configuração de NAT para acesso e publicação de serviços
+            </li>
+
+            <li>
+                Configuração e validação de rotas de rede
+            </li>
+
+            <li>
+                Configuração de VPN para comunicação segura entre ambientes
+            </li>
+
+            <li>
+                Controle de comunicação entre diferentes redes e unidades
+            </li>
+
+            <li>
+                Configuração de acesso para equipamentos e dispositivos autorizados
+            </li>
+
+            <li>
+                Análise e identificação de problemas de comunicação
+            </li>
+
+            <li>
+                Testes de conectividade após alterações no firewall
+            </li>
+
+            <li>
+                Backup e validação das configurações dos equipamentos
+            </li>
+
+        </ul>
+
+
+        <!-- TECNOLOGIAS -->
+
+        <h2>🛠️ TECNOLOGIAS UTILIZADAS</h2>
+
+        <div class="techs">
+
+            <span>FortiGate</span>
+
+            <span>FortiOS</span>
+
+            <span>Firewall</span>
+
+            <span>TCP/IP</span>
+
+            <span>NAT</span>
+
+            <span>VPN</span>
+
+            <span>VLAN</span>
+
+            <span>Routing</span>
+
+            <span>Firewall Policies</span>
+
+            <span>Address Objects</span>
+
+            <span>Address Groups</span>
+
+            <span>Segurança de Rede</span>
+
+        </div>
+
+
+        <!-- RESULTADO -->
+
+        <h2>📈 RESULTADO</h2>
+
+        <p>
+            A administração e organização do ambiente FortiGate proporcionou
+            maior controle sobre a comunicação da rede corporativa, permitindo
+            definir de forma mais segura quais equipamentos, redes e serviços
+            podem se comunicar.
+        </p>
+
+        <p>
+            A organização das políticas de firewall, objetos de rede, rotas,
+            regras de NAT e conexões VPN facilitou a administração da
+            infraestrutura e a identificação de possíveis problemas de
+            comunicação.
+        </p>
+
+        <p>
+            Como resultado, o ambiente passou a contar com regras mais
+            organizadas, maior controle dos acessos e uma estrutura de
+            segurança preparada para atender diferentes redes, serviços e
+            unidades da organização.
+        </p>
+
+
+        <!-- BOTAO VOLTAR -->
+
+        <a href="index.html" class="btn-voltar">
+            ← Voltar ao Portfólio
+        </a>
+
+    </div>
+
+</body>
+
+</html>
