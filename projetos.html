@@ -4,183 +4,600 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Todos os Projetos</title>
 
     <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             background: #1f1f1f;
             margin: 0;
             padding: 30px;
-            font-family: Arial, Helvetica, sans-serif;
+
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+
             color: white;
         }
+
+
+        /* =========================
+           CONTAINER PRINCIPAL
+        ========================== */
 
         .container-projeto {
             width: 95%;
+            max-width: 1500px;
+
             margin: auto;
             padding: 50px;
-            background: #2b2b2b;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(139, 92, 246, .08),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at bottom left,
+                    rgba(139, 92, 246, .05),
+                    transparent 30%
+                ),
+                #2b2b2b;
+
             border: 2px solid #8b5cf6;
             border-radius: 25px;
-            box-shadow: 0 0 25px rgba(139, 92, 246, .25);
+
+            box-shadow:
+                0 0 25px rgba(139, 92, 246, .25),
+                0 0 60px rgba(139, 92, 246, .08);
         }
+
+
+        /* =========================
+           CABEÇALHO
+        ========================== */
 
         h1 {
+            margin-top: 0;
+            margin-bottom: 15px;
+
             font-size: 3rem;
+            font-weight: 800;
+
             text-align: center;
-            margin-bottom: 10px;
-            text-shadow: 0 0 15px rgba(139, 92, 246, .4), 0 0 30px rgba(139, 92, 246, .2);
+
+            text-shadow:
+                0 0 15px rgba(139, 92, 246, .4),
+                0 0 30px rgba(139, 92, 246, .2);
         }
 
-        .subtitulo {
-            text-align: center;
-            color: #d1d5db;
-            margin-bottom: 40px;
+
+        .linha-titulo {
+            width: 180px;
+            height: 4px;
+
+            margin: 0 auto 20px auto;
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #8b5cf6,
+                    #c084fc
+                );
+
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .4);
         }
+
+
+        .subtitulo {
+            max-width: 700px;
+
+            margin: 0 auto 45px auto;
+
+            text-align: center;
+
+            color: #d1d5db;
+
+            font-size: 1.05rem;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           GRID DOS PROJETOS
+        ========================== */
 
         .grid-projetos {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
             gap: 25px;
         }
 
+
+        /* =========================
+           CARD
+        ========================== */
+
         .card-projeto {
-            background: radial-gradient( circle at top left, rgba(139, 92, 246, .18), transparent 45% ), #262626;
-            border: 1px solid #8b5cf6;
-            border-radius: 20px;
-            min-height: 180px;
+            min-height: 220px;
+
+            padding: 30px 20px;
+
             display: flex;
             flex-direction: column;
+
             justify-content: center;
             align-items: center;
+
             text-align: center;
-            transition: .3s ease;
-            box-shadow: 0 0 15px rgba(139, 92, 246, .15);
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(139, 92, 246, .18),
+                    transparent 45%
+                ),
+                #262626;
+
+            border: 1px solid #8b5cf6;
+            border-radius: 20px;
+
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .15);
+
+            transition:
+                transform .3s ease,
+                box-shadow .3s ease,
+                border-color .3s ease;
         }
 
-            .card-projeto:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 0 20px rgba(139, 92, 246, .6), 0 0 40px rgba(139, 92, 246, .2);
-            }
 
-            .card-projeto h3 {
-                color: white;
-                margin-bottom: 25px;
-                padding: 0 15px;
-            }
+        .card-projeto:hover {
+            transform: translateY(-5px);
+
+            border-color: #a855f7;
+
+            box-shadow:
+                0 0 20px rgba(139, 92, 246, .6),
+                0 0 40px rgba(139, 92, 246, .2);
+        }
+
+
+        /* =========================
+           ÍCONE DO CARD
+        ========================== */
+
+        .icone-projeto {
+            font-size: 2.5rem;
+
+            margin-bottom: 10px;
+
+            filter:
+                drop-shadow(
+                    0 0 8px rgba(139, 92, 246, .5)
+                );
+        }
+
+
+        /* =========================
+           TÍTULO DO CARD
+        ========================== */
+
+        .card-projeto h3 {
+            color: white;
+
+            margin: 5px 0 12px 0;
+
+            padding: 0 15px;
+
+            font-size: 1.25rem;
+        }
+
+
+        /* =========================
+           DESCRIÇÃO
+        ========================== */
+
+        .card-projeto p {
+            max-width: 450px;
+
+            margin: 0 0 25px 0;
+
+            color: #bfc1c7;
+
+            font-size: .9rem;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           BOTÃO DOS PROJETOS
+        ========================== */
 
         .mini-btn-projeto {
             display: block;
-            width: 140px;
-            padding: 10px 0;
+
+            width: 150px;
+
+            padding: 11px 0;
+
             text-align: center;
+
             text-decoration: none;
+
             color: white;
+
             border: 1px solid #8b5cf6;
             border-radius: 25px;
-            background: rgba(139, 92, 246, .08);
+
+            background:
+                rgba(139, 92, 246, .08);
+
             font-size: .8rem;
             font-weight: 700;
+
+            letter-spacing: .4px;
+
             transition: .3s ease;
         }
 
-            .mini-btn-projeto:hover {
-                background: linear-gradient( 135deg, #8b5cf6, #a855f7 );
-                box-shadow: 0 0 15px rgba(139, 92, 246, .8);
-                transform: translateY(-2px);
-            }
+
+        .mini-btn-projeto:hover {
+            background:
+                linear-gradient(
+                    135deg,
+                    #8b5cf6,
+                    #a855f7
+                );
+
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .8);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================
+           BOTÃO VOLTAR
+        ========================== */
 
         .btn-voltar {
             display: block;
+
             width: 260px;
-            margin: 40px auto 0 auto;
+            max-width: 100%;
+
+            margin: 45px auto 0 auto;
+
             padding: 15px;
+
             text-align: center;
+
             text-decoration: none;
+
             color: white;
+
             border: 2px solid #8b5cf6;
             border-radius: 50px;
+
             font-weight: 700;
+
             transition: .3s ease;
         }
 
-            .btn-voltar:hover {
-                background: #8b5cf6;
-                box-shadow: 0 0 20px rgba(139, 92, 246, .8);
-                transform: translateY(-3px);
+
+        .btn-voltar:hover {
+            background: #8b5cf6;
+
+            box-shadow:
+                0 0 20px rgba(139, 92, 246, .8);
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+           TABLET / NOTEBOOK
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            body {
+                padding: 20px;
             }
+
+            .container-projeto {
+                width: 100%;
+                padding: 35px;
+            }
+
+            h1 {
+                font-size: 2.4rem;
+            }
+
+            .grid-projetos {
+                gap: 20px;
+            }
+
+            .card-projeto {
+                min-height: 230px;
+            }
+        }
+
+
+        /* =========================
+           CELULAR
+        ========================== */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .container-projeto {
+                width: 100%;
+
+                padding: 30px 15px;
+
+                border-radius: 18px;
+            }
+
+            h1 {
+                font-size: 2rem;
+
+                line-height: 1.2;
+            }
+
+            .subtitulo {
+                font-size: .95rem;
+
+                margin-bottom: 30px;
+            }
+
+            .grid-projetos {
+                grid-template-columns: 1fr;
+
+                gap: 18px;
+            }
+
+            .card-projeto {
+                min-height: 200px;
+
+                padding: 25px 15px;
+            }
+
+            .icone-projeto {
+                font-size: 2.2rem;
+            }
+
+            .card-projeto h3 {
+                font-size: 1.15rem;
+            }
+
+            .mini-btn-projeto {
+                width: 160px;
+            }
+
+            .btn-voltar {
+                width: 100%;
+
+                margin-top: 35px;
+            }
+        }
+
     </style>
 
 </head>
 
+
 <body>
 
-    <div class="container-projeto">
+    <main class="container-projeto">
+
+        <!-- CABEÇALHO -->
 
         <h1>💼 Todos os Projetos</h1>
 
+        <div class="linha-titulo"></div>
+
         <p class="subtitulo">
-            Projetos desenvolvidos em infraestrutura, monitoramento,
-            virtualização e segurança corporativa.
+            Projetos desenvolvidos nas áreas de infraestrutura,
+            monitoramento, virtualização, segurança, backup e tecnologia.
         </p>
+
+
+        <!-- PROJETOS -->
 
         <div class="grid-projetos">
 
-            <div class="card-projeto">
-                <h3>Migração Windows Server 2025</h3>
 
-                <a href="windows-server.html" class="mini-btn-projeto">
+            <!-- WINDOWS SERVER -->
+
+            <div class="card-projeto">
+
+                <div class="icone-projeto">
+                    🖥️
+                </div>
+
+                <h3>
+                    Migração Windows Server 2025
+                </h3>
+
+                <p>
+                    Modernização e migração da infraestrutura de
+                    servidores e serviços corporativos.
+                </p>
+
+                <a
+                    href="windows-server.html"
+                    class="mini-btn-projeto"
+                >
                     VER PROJETO
                 </a>
+
             </div>
 
-            <div class="card-projeto">
-                <h3>Zabbix + Grafana</h3>
 
-                <a href="zabbix-grafana.html" class="mini-btn-projeto">
+            <!-- ZABBIX + GRAFANA -->
+
+            <div class="card-projeto">
+
+                <div class="icone-projeto">
+                    📊
+                </div>
+
+                <h3>
+                    Zabbix + Grafana
+                </h3>
+
+                <p>
+                    Implantação de monitoramento, alertas e dashboards
+                    para acompanhamento da infraestrutura de TI.
+                </p>
+
+                <a
+                    href="zabbix-grafana.html"
+                    class="mini-btn-projeto"
+                >
                     VER PROJETO
                 </a>
+
             </div>
 
-            <div class="card-projeto">
-                <h3>Curso De Informática</h3>
 
-                <a href="curso-informatica.html" class="mini-btn-projeto">
+            <!-- CURSO -->
+
+            <div class="card-projeto">
+
+                <div class="icone-projeto">
+                    👨‍🏫
+                </div>
+
+                <h3>
+                    Curso de Informática
+                </h3>
+
+                <p>
+                    Preparação e realização de aulas práticas para
+                    desenvolvimento de conhecimentos em informática.
+                </p>
+
+                <a
+                    href="curso-informatica.html"
+                    class="mini-btn-projeto"
+                >
                     VER PROJETO
                 </a>
+
             </div>
 
-            <div class="card-projeto">
-                <h3>Monitoramento Corporativo</h3>
 
-                <a href="monitoramento-corporativo.html" class="mini-btn-projeto">
+            <!-- CFTV -->
+
+            <div class="card-projeto">
+
+                <div class="icone-projeto">
+                    📹
+                </div>
+
+                <h3>
+                    Implantação e Monitoramento de CFTV
+                </h3>
+
+                <p>
+                    Configuração e organização do sistema de CFTV,
+                    câmeras, NVR e ambiente de monitoramento.
+                </p>
+
+                <a
+                    href="monitoramento-corporativo.html"
+                    class="mini-btn-projeto"
+                >
                     VER PROJETO
                 </a>
+
             </div>
 
-            <div class="card-projeto">
-                <h3>Backup e Replicação Veeam</h3>
 
-                <a href="veeam.html" class="mini-btn-projeto">
+            <!-- VEEAM -->
+
+            <div class="card-projeto">
+
+                <div class="icone-projeto">
+                    💾
+                </div>
+
+                <h3>
+                    Backup e Replicação Veeam
+                </h3>
+
+                <p>
+                    Administração de rotinas de backup, replicação e
+                    proteção dos ambientes virtuais.
+                </p>
+
+                <a
+                    href="veeam.html"
+                    class="mini-btn-projeto"
+                >
                     VER PROJETO
                 </a>
+
             </div>
 
-            <div class="card-projeto">
-                <h3>Fortigate e Segurança Perimetral</h3>
 
-                <a href="fortigate.html" class="mini-btn-projeto">
-                VER PROJETO
+            <!-- FORTIGATE -->
+
+            <div class="card-projeto">
+
+                <div class="icone-projeto">
+                    🔐
+                </div>
+
+                <h3>
+                    FortiGate e Segurança Perimetral
+                </h3>
+
+                <p>
+                    Administração de firewall, políticas de segurança,
+                    objetos de rede e controle do tráfego corporativo.
+                </p>
+
+                <a
+                    href="fortigate.html"
+                    class="mini-btn-projeto"
+                >
+                    VER PROJETO
                 </a>
+
             </div>
 
         </div>
 
-        <a href="index.html" class="btn-voltar">
+
+        <!-- VOLTAR -->
+
+        <a
+            href="index.html"
+            class="btn-voltar"
+        >
             ← Voltar ao Portfólio
         </a>
 
-    </div>
+    </main>
 
 </body>
 
