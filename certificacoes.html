@@ -1,183 +1,675 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>🏆 Certificações</title>
 
     <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
-            background: #111;
+            padding: 30px;
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(124, 58, 237, 0.08),
+                    transparent 35%
+                ),
+                #111;
+
             color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
+
+            font-family:
+                "Segoe UI",
+                Arial,
+                sans-serif;
         }
 
-        h1 {
-            margin: 30px 0;
+
+        /* =========================
+           CONTAINER
+        ========================== */
+
+        .container {
+            width: 95%;
+            max-width: 1500px;
+
+            margin: 0 auto;
+            padding: 50px;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(124, 58, 237, .08),
+                    transparent 30%
+                ),
+                #1b1b1b;
+
+            border:
+                2px solid #7c3aed;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 0 25px rgba(124, 58, 237, .25),
+                0 0 60px rgba(124, 58, 237, .08);
         }
 
-        .certificados-container img {
-            width: 450px;
-            height: 620px;
-            object-fit: contain;
-            border-radius: 15px;
-            border: 3px solid #7c3aed;
-            box-shadow: 0 0 20px rgba(124,58,237,0.5);
-            opacity: 0;
-        }
 
-        .certificados-container {
-            display: flex;
-            justify-content: center;
-            gap: 80px;
-            margin-top: 40px;
-        }
-
-        .certificado {
-            width: 400px;
-            cursor: pointer;
-            border-radius: 12px;
-            border: 3px solid #7c3aed;
-        }
-
-        .certificados-container img:hover {
-            transform: scale(1.03);
-            transition: all 0.3s ease;
-        }
-
-        .btn-voltar {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            background: #7c3aed;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            padding: 12px 20px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .certificados-container img:first-child {
-            opacity: 0;
-            animation: aparecer 1s forwards;
-        }
-
-        .certificados-container img:last-child {
-            opacity: 0;
-            animation: aparecer 1s forwards;
-            animation-delay: 3s;
-        }
-
-        .btn-voltar {
-            box-shadow: 0 0 15px rgba(124,58,237,.5);
-        }
-
-        #az900 {
-            display: none;
-        }
+        /* =========================
+           CABEÇALHO
+        ========================== */
 
         .titulo-certificacoes {
+            margin: 0;
+
             color: white;
-            font-size: 4rem;
-            font-weight: 700;
+
+            font-size: 3.5rem;
+            font-weight: 800;
+
             text-align: center;
-            margin-top: 30px;
-            text-shadow: 0 0 20px rgba(124,58,237,.7);
+
+            text-shadow:
+                0 0 20px rgba(124, 58, 237, .7);
         }
 
+
         .subtitulo-certificacoes {
+            max-width: 750px;
+
+            margin: 20px auto 0 auto;
+
             color: #bdbdbd;
-            font-size: 1.2rem;
+
+            font-size: 1.1rem;
+
+            line-height: 1.7;
+
             text-align: center;
-            margin-top: -15px;
-            margin-bottom: 50px;
         }
+
 
         .linha-certificacao {
             width: 300px;
+            max-width: 80%;
+
             height: 4px;
-            margin: 20px auto 50px auto;
-            background: linear-gradient( 90deg, transparent, #7c3aed, transparent );
+
+            margin: 25px auto 50px auto;
+
             border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    #7c3aed,
+                    #a855f7,
+                    transparent
+                );
+
+            box-shadow:
+                0 0 15px rgba(124, 58, 237, .5);
+        }
+
+
+        /* =========================
+           CERTIFICADOS
+        ========================== */
+
+        .certificados-container {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 30px;
+
+            align-items: stretch;
+        }
+
+
+        /* CARD */
+
+        .certificado-card {
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+
+            padding: 20px;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(124, 58, 237, .12),
+                    transparent 50%
+                ),
+                #202020;
+
+            border:
+                1px solid rgba(124, 58, 237, .5);
+
+            border-radius: 20px;
+
+            transition: all .3s ease;
+
+            box-shadow:
+                0 0 15px rgba(124, 58, 237, .10);
+        }
+
+
+        .certificado-card:hover {
+            transform: translateY(-5px);
+
+            border-color: #a855f7;
+
+            box-shadow:
+                0 0 25px rgba(124, 58, 237, .35);
+        }
+
+
+        /* IMAGEM */
+
+        .certificado-card a {
+            display: block;
+
+            width: 100%;
+        }
+
+
+        .certificado {
+            display: block;
+
+            width: 100%;
+            height: 420px;
+
+            object-fit: contain;
+
+            background: #161616;
+
+            border:
+                2px solid #7c3aed;
+
+            border-radius: 14px;
+
+            cursor: zoom-in;
+
+            transition: all .3s ease;
+        }
+
+
+        .certificado:hover {
+            transform: scale(1.02);
+
+            border-color: #a855f7;
+
+            box-shadow:
+                0 0 20px rgba(124, 58, 237, .6);
+        }
+
+
+        /* =========================
+           INFORMAÇÕES
+        ========================== */
+
+        .certificado-info {
+            width: 100%;
+
+            padding-top: 20px;
+
+            text-align: center;
+        }
+
+
+        .certificado-info h2 {
+            margin: 0 0 8px 0;
+
+            color: white;
+
+            font-size: 1.25rem;
+        }
+
+
+        .certificado-info p {
+            margin: 0;
+
+            color: #aaa;
+
+            font-size: .9rem;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           BOTÃO VER CERTIFICADO
+        ========================== */
+
+        .btn-certificado {
+            display: inline-block;
+
+            margin-top: 18px;
+            padding: 10px 18px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: .85rem;
+            font-weight: 700;
+
+            border:
+                1px solid #7c3aed;
+
+            border-radius: 25px;
+
+            background:
+                rgba(124, 58, 237, .1);
+
+            transition: all .3s ease;
+        }
+
+
+        .btn-certificado:hover {
+            background:
+                linear-gradient(
+                    135deg,
+                    #7c3aed,
+                    #a855f7
+                );
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 0 15px rgba(124, 58, 237, .6);
+        }
+
+
+        /* =========================
+           BOTÃO VOLTAR
+        ========================== */
+
+        .btn-voltar {
+            display: block;
+
+            width: 220px;
+            max-width: 100%;
+
+            margin: 45px auto 0 auto;
+
+            padding: 14px 20px;
+
+            background:
+                rgba(124, 58, 237, .10);
+
+            color: white;
+
+            border:
+                2px solid #7c3aed;
+
+            border-radius: 30px;
+
+            text-align: center;
+            text-decoration: none;
+
+            font-size: 1rem;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: all .3s ease;
+
+            box-shadow:
+                0 0 15px rgba(124, 58, 237, .25);
+        }
+
+
+        .btn-voltar:hover {
+            background: #7c3aed;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 20px rgba(124, 58, 237, .7);
+        }
+
+
+        /* =========================
+           ANIMAÇÃO
+        ========================== */
+
+        .certificado-card {
+            opacity: 0;
+
+            transform: translateY(25px);
+
+            animation:
+                aparecer .7s ease forwards;
+        }
+
+
+        .certificado-card:nth-child(1) {
+            animation-delay: .1s;
+        }
+
+
+        .certificado-card:nth-child(2) {
+            animation-delay: .3s;
+        }
+
+
+        .certificado-card:nth-child(3) {
+            animation-delay: .5s;
         }
 
 
         @keyframes aparecer {
+
             from {
                 opacity: 0;
+
+                transform:
+                    translateY(25px);
             }
 
             to {
                 opacity: 1;
+
+                transform:
+                    translateY(0);
             }
+
         }
 
-        ``
 
-        @keyframes aparecer2 {
-            from {
-                opacity: 0;
-                visibility: hidden;
-                transform: translateY(30px);
+        /* =========================
+           TABLET
+        ========================== */
+
+        @media (max-width: 1000px) {
+
+            body {
+                padding: 20px;
             }
 
-            to {
-                opacity: 1;
-                visibility: visible;
-                transform: translateY(0);
+
+            .container {
+                width: 100%;
+
+                padding: 40px 30px;
             }
+
+
+            .titulo-certificacoes {
+                font-size: 2.8rem;
+            }
+
+
+            .certificados-container {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+
+            .certificado {
+                height: 400px;
+            }
+
         }
 
+
+        /* =========================
+           CELULAR
+        ========================== */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 10px;
+            }
+
+
+            .container {
+                width: 100%;
+
+                padding: 30px 15px;
+
+                border-radius: 18px;
+            }
+
+
+            .titulo-certificacoes {
+                font-size: 2rem;
+
+                line-height: 1.2;
+            }
+
+
+            .subtitulo-certificacoes {
+                font-size: .95rem;
+            }
+
+
+            .linha-certificacao {
+                margin-bottom: 30px;
+            }
+
+
+            .certificados-container {
+                grid-template-columns: 1fr;
+
+                gap: 20px;
+            }
+
+
+            .certificado-card {
+                padding: 15px;
+            }
+
+
+            .certificado {
+                height: auto;
+
+                max-height: 520px;
+            }
+
+
+            .btn-voltar {
+                width: 100%;
+
+                margin-top: 35px;
+            }
+
+        }
 
     </style>
+
 </head>
+
 
 <body>
 
-    <button onclick="history.back()" class="btn-voltar">
-        ← Voltar
-    </button>
+    <main class="container">
 
-    <h1 class="titulo-certificacoes">
-        🏆 Minhas Certificações
-    </h1>
 
-    <p class="subtitulo-certificacoes">
-        Certificações obtidas em Infraestrutura, Monitoramento e Cloud Computing.
-    </p>
+        <!-- CABEÇALHO -->
 
-    <div class="linha-certificacao"></div>
+        <h1 class="titulo-certificacoes">
+            🏆 Minhas Certificações
+        </h1>
 
-    <div class="certificados-container">
 
-        <a href="certificados/zabbix.pdf" target="_blank">
-            <img src="certificate_page-0001.jpg" alt="Certificação Zabbix" class="certificado">
+        <p class="subtitulo-certificacoes">
+            Certificações e conhecimentos adquiridos nas áreas de
+            Infraestrutura, Monitoramento, Cloud Computing e Segurança.
+        </p>
+
+
+        <div class="linha-certificacao"></div>
+
+
+
+        <!-- CERTIFICADOS -->
+
+        <div class="certificados-container">
+
+
+            <!-- ZABBIX -->
+
+            <div class="certificado-card">
+
+                <a
+                    href="certificados/zabbix.pdf"
+                    target="_blank"
+                >
+
+                    <img
+                        src="certificate_page-0001.jpg"
+                        alt="Certificação Zabbix"
+                        class="certificado"
+                    >
+
+                </a>
+
+
+                <div class="certificado-info">
+
+                    <h2>
+                        📊 Zabbix
+                    </h2>
+
+                    <p>
+                        Monitoramento de infraestrutura
+                        e serviços de TI.
+                    </p>
+
+                    <a
+                        href="certificados/zabbix.pdf"
+                        target="_blank"
+                        class="btn-certificado"
+                    >
+                        VER CERTIFICADO
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- AZ-900 -->
+
+            <div class="certificado-card">
+
+                <a
+                    href="certificados/az900.pdf"
+                    target="_blank"
+                >
+
+                    <img
+                        src="az900.jpg"
+                        alt="Certificação Microsoft Azure AZ-900"
+                        class="certificado"
+                    >
+
+                </a>
+
+
+                <div class="certificado-info">
+
+                    <h2>
+                        ☁️ Microsoft Azure AZ-900
+                    </h2>
+
+                    <p>
+                        Fundamentos de computação em nuvem
+                        e serviços Microsoft Azure.
+                    </p>
+
+                    <a
+                        href="certificados/az900.pdf"
+                        target="_blank"
+                        class="btn-certificado"
+                    >
+                        VER CERTIFICADO
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FORTINET -->
+
+            <div class="certificado-card">
+
+                <a
+                    href="certificados/cert.pdf"
+                    target="_blank"
+                >
+
+                    <img
+                        src="cert.jpg"
+                        alt="Certificação Fortinet"
+                        class="certificado"
+                    >
+
+                </a>
+
+
+                <div class="certificado-info">
+
+                    <h2>
+                        🔐 Fortinet
+                    </h2>
+
+                    <p>
+                        Segurança de redes,
+                        firewall e proteção perimetral.
+                    </p>
+
+                    <a
+                        href="certificados/cert.pdf"
+                        target="_blank"
+                        class="btn-certificado"
+                    >
+                        VER CERTIFICADO
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- VOLTAR -->
+
+        <a
+            href="index.html"
+            class="btn-voltar"
+        >
+            ← Voltar ao Portfólio
         </a>
 
-        <a href="certificados/az900.pdf" target="_blank">
-            <img src="az900.jpg"
-                 alt="Certificação AZ-900"
-                 class="certificado"
-                 id="az900">
-        </a>
 
-            <a href="certificados/cert.pdf" target="_blank">
-            <img src="cert.jpg" alt="Certificação fortinet" class="certificado">
-        </a>
-
-    </div>
-
-    <script>
-
-setTimeout(() => {
-                            document.getElementById("az900").style.display = "block";
-}, 1000);
-
-    </script>
+    </main>
 
 </body>
+
 </html>
