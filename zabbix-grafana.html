@@ -4,378 +4,472 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ZABBIX + GRAFANA</title>
 
     <link rel="stylesheet" href="style.css">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             background: #1e1e1e;
             margin: 0;
             padding: 30px;
+            font-family: "Segoe UI", sans-serif;
         }
 
+        /* CONTAINER PRINCIPAL */
         .container-projeto {
             width: 95%;
             min-height: 90vh;
             margin: auto;
             padding: 50px;
-            background: #2b2b2b;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(139, 92, 246, .08),
+                    transparent 25%
+                ),
+                radial-gradient(
+                    circle at bottom left,
+                    rgba(139, 92, 246, .05),
+                    transparent 25%
+                ),
+                #2b2b2b;
+
             border: 2px solid #8b5cf6;
             border-radius: 25px;
             color: white;
-            box-shadow: 0 0 25px rgba(139,92,246,.25);
-        }
-        .container-projeto {
-            background: radial-gradient( circle at top right, rgba(139,92,246,.10), transparent 30% ), #2b2b2b;
-        }
 
-            .container-projeto h1 {
-                font-size: 3.5rem;
-                font-weight: 800;
-                text-shadow: 0 0 15px rgba(139,92,246,.4), 0 0 30px rgba(139,92,246,.2);
-            }
-
-        .subtitulo {
-            max-width: 700px;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #d6d6d6;
+            box-shadow:
+                0 0 25px rgba(139, 92, 246, .25),
+                0 0 60px rgba(139, 92, 246, .08),
+                inset 0 0 1px rgba(255, 255, 255, .2);
         }
 
-        .status-projeto {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
-
-            .status-projeto span {
-                padding: 10px 18px;
-                border: 1px solid #8b5cf6;
-                border-radius: 30px;
-                background: rgba(139,92,246,.1);
-            }
-
-        .container-projeto h2 {
-            color: #8b5cf6;
-            margin-top: 40px;
-            border-left: 4px solid #8b5cf6;
-            padding-left: 15px;
-        }
-
-        .container-projeto p,
-        .container-projeto li {
-            color: #d1d5db;
-            line-height: 1.8;
-        }
-
-        .techs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 20px;
-        }
-
-            .techs span {
-                background: #8b5cf6;
-                padding: 10px 18px;
-                border-radius: 25px;
-                font-size: .9rem;
-                font-weight: 600;
-            }
-
-        .btn-voltar {
-            display: inline-block;
-            margin-top: 40px;
-            padding: 14px 25px;
-            border: 2px solid #8b5cf6;
-            border-radius: 30px;
-            color: white;
-            text-decoration: none;
-            transition: .3s;
-        }
-        .btn-voltar {
-            font-weight: 700;
-            letter-spacing: 1px;
-            box-shadow: 0 0 15px rgba(139,92,246,.2);
-        }
-
-
-            .btn-voltar:hover {
-                background: #8b5cf6;
-                box-shadow: 0 0 15px rgba(139,92,246,.7);
-                transform: translateY(-2px);
-            }
-
-        .container-projeto h1::after {
-            content: "";
-            display: block;
-            width: 100%;
-            height: 6px;
-            margin-top: 15px;
-            background: red;
-        }
-
-
-        .secao-projeto {
-            background: rgba(255,255,255,.03);
-            border: 1px solid rgba(139,92,246,.2);
-            border-radius: 20px;
-            padding: 25px;
-            margin-top: 25px;
-        }
-        .techs span {
-            transition: all .3s ease;
-        }
-            .techs span:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 0 10px rgba(139,92,246,.5);
-            }
-
-        /* Glow suave no container */
-
+        /* GLOW */
         .container-projeto::before {
             content: "";
             position: absolute;
             top: -150px;
             right: -150px;
+
             width: 500px;
             height: 500px;
+
             background: rgba(139, 92, 246, 0.08);
             border-radius: 50%;
             filter: blur(120px);
+
             pointer-events: none;
         }
 
-        .container-projeto {
+        /* TÍTULO PRINCIPAL */
+        .container-projeto h1 {
             position: relative;
-            overflow: hidden;
+            z-index: 1;
+
+            display: block;
+
+            font-size: 3.5rem;
+            font-weight: 800;
+
+            margin-top: 0;
+
+            text-shadow:
+                0 0 15px rgba(139, 92, 246, .4),
+                0 0 30px rgba(139, 92, 246, .2);
         }
 
-            .container-projeto h1 {
-                text-shadow: 0 0 15px rgba(139,92,246,.4), 0 0 30px rgba(139,92,246,.2);
-                display: block;
-            }
+        .container-projeto h1::after {
+            content: "";
+            display: block;
 
-                .container-projeto h1::after {
-                    content: "";
-                    display: block;
-                    width: 845px;
-                    height: 4px;
-                    margin-top: 15px;
-                    border-radius: 20px;
-                    background: linear-gradient( 90deg, #8b5cf6, #a855f7 );
-                }
+            width: 100%;
+            max-width: 845px;
+            height: 4px;
 
-            .container-projeto ul li {
-                margin-bottom: 12px;
-                transition: .3s ease;
-            }
+            margin-top: 15px;
 
-                .container-projeto ul li:hover {
-                    color: white;
-                    transform: translateX(5px);
-                }
+            border-radius: 20px;
 
-        .container-projeto {
-            background: radial-gradient( circle at top right, rgba(139,92,246,.08), transparent 35% ), #2b2b2b;
+            background: linear-gradient(
+                90deg,
+                #8b5cf6,
+                #a855f7
+            );
         }
 
-        .btn-voltar {
-            box-shadow: 0 0 15px rgba(139,92,246,.15);
-        }
-
-            .btn-voltar:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 0 15px #8b5cf6, 0 0 30px rgba(139,92,246,.5);
-            }
-
-        .galeria-projeto {
-            position: absolute;
-            right: 80px;
-            top: 180px;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
+        /* STATUS DO PROJETO */
+        .status-projeto {
+            display: flex;
             gap: 15px;
+            flex-wrap: wrap;
+
+            margin-bottom: 40px;
         }
-
-            .galeria-projeto a {
-                text-decoration: none;
-            }
-
-            .galeria-projeto img {
-                width: 220px;
-                height: 140px;
-                object-fit: cover;
-                border-radius: 15px;
-                border: 2px solid #8b5cf6;
-                transition: all .3s ease;
-                box-shadow: 0 0 15px rgba(139,92,246,.3);
-                cursor: zoom-in;
-                transition: all .4s ease;
-            }
-
-                .galeria-projeto img:hover {
-                    transform: scale(1.05);
-                    box-shadow: 0 0 25px rgba(139,92,246,.7);
-                    border-color: #a855f7;
-                }
 
         .status-projeto span {
+            padding: 10px 18px;
+
+            border: 1px solid #8b5cf6;
+            border-radius: 30px;
+
+            background: rgba(139, 92, 246, .1);
+
             transition: all .3s ease;
         }
 
-            .status-projeto span:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 0 15px rgba(139,92,246,.5);
-                background: rgba(139,92,246,.15);
-            }
+        .status-projeto span:hover {
+            transform: translateY(-3px);
 
-        .galeria-projeto {
-            padding: 15px;
-            border: 1px solid rgba(139,92,246,.2);
-            border-radius: 20px;
-            background: rgba(255,255,255,.02);
-            backdrop-filter: blur(5px);
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .5);
+
+            background: rgba(139, 92, 246, .15);
         }
 
-        .container-projeto {
-            box-shadow: 0 0 25px rgba(139,92,246,.25), 0 0 60px rgba(139,92,246,.08), inset 0 0 1px rgba(255,255,255,.2);
-        }
-
-        .titulo-galeria {
-            position: absolute;
-            right: 230px;
-            top: 100px;
-            color: #8b5cf6;
-            font-size: 1.5rem;
-            font-weight: 800;
-            text-shadow: 0 0 10px rgba(139,92,246,.4), 0 0 20px rgba(139,92,246,.2);
-            letter-spacing: 1px;
-        }
-
-
+        /* SEÇÃO DO OBJETIVO */
         .secao-projeto {
-            background: rgba(255,255,255,.03);
-            border: 1px solid rgba(139,92,246,.15);
-            border-radius: 20px;
+            width: 55%;
+
             padding: 25px;
             margin-top: 25px;
-            width: 55%;
+
+            background: linear-gradient(
+                135deg,
+                rgba(139, 92, 246, .04),
+                rgba(255, 255, 255, .01)
+            );
+
+            border: 1px solid rgba(139, 92, 246, .25);
+            border-radius: 20px;
+
             transition: all .3s ease;
         }
-            .secao-projeto:hover {
-                border-color: rgba(139,92,246,.4);
-                box-shadow: 0 0 20px rgba(139,92,246,.15);
-                transform: translateY(-3px);
-            }
-            .secao-projeto p {
-                font-size: 1.05rem;
-            }
 
-        .container-projeto p {
-            font-size: 1.1rem;
-            line-height: 2;
-            letter-spacing: 0.3px;
-            color: #d8d8d8;
-            text-align: justify;
+        .secao-projeto:hover {
+            transform: translateY(-5px);
+
+            border-color: rgba(139, 92, 246, .5);
+
+            box-shadow:
+                0 0 25px rgba(139, 92, 246, .15),
+                0 0 50px rgba(139, 92, 246, .05);
         }
 
+        /* TÍTULOS DAS SEÇÕES */
         .container-projeto h2 {
+            position: relative;
+
             color: #c084fc;
+
             margin-top: 40px;
             padding-left: 15px;
+
+            border-left: 4px solid #8b5cf6;
+
             font-size: 1.8rem;
             font-weight: 800;
+
             letter-spacing: 1px;
             text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(139,92,246,.4);
+
+            text-shadow:
+                0 0 10px rgba(139, 92, 246, .4);
         }
 
-            .container-projeto h2::after {
-                content: "";
-                display: block;
-                width: 80px;
-                height: 3px;
-                margin-top: 10px;
-                border-radius: 30px;
-                background: linear-gradient( 90deg, #8b5cf6, #c084fc );
-            }
+        .container-projeto h2::before {
+            content: "";
 
+            position: absolute;
+            left: -20px;
+            top: 50%;
+
+            width: 8px;
+            height: 8px;
+
+            transform: translateY(-50%);
+
+            border-radius: 50%;
+
+            background: #8b5cf6;
+
+            box-shadow:
+                0 0 12px #8b5cf6;
+        }
+
+        .container-projeto h2::after {
+            content: "";
+
+            display: block;
+
+            width: 80px;
+            height: 3px;
+
+            margin-top: 10px;
+
+            border-radius: 30px;
+
+            background: linear-gradient(
+                90deg,
+                #8b5cf6,
+                #c084fc
+            );
+        }
+
+        /* TEXTOS */
         .container-projeto p {
-            font-family: "Segoe UI", sans-serif;
+            font-size: 1.08rem;
             font-weight: 400;
+
+            line-height: 2;
+            letter-spacing: .3px;
+
             text-align: justify;
+
             color: #d8d8d8;
+
+            text-shadow:
+                0 0 1px rgba(255, 255, 255, .05);
         }
 
-        .container-projeto p {
-            font-size: 1.08rem;
-            line-height: 2.2;
-            text-align: justify;
-            color: #d8d8d8;
-            text-shadow: 0 0 1px rgba(255,255,255,.05);
-        }
-
-        .container-projeto p {
-            font-size: 1.08rem;
-            line-height: 2.2;
-            text-align: justify;
-            color: #d8d8d8;
-            text-shadow: 0 0 1px rgba(255,255,255,.05);
-        }
-
-        .secao-projeto {
-            background: linear-gradient( 135deg, rgba(139,92,246,.04), rgba(255,255,255,.01) );
-            border: 1px solid rgba(139,92,246,.25);
-        }
-
-            .secao-projeto:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 0 25px rgba(139,92,246,.15), 0 0 50px rgba(139,92,246,.05);
-                border-color: rgba(139,92,246,.5);
-            }
-
-        
-
+        /* ATIVIDADES */
         .container-projeto ul {
             list-style: none;
             padding-left: 0;
         }
 
         .container-projeto li {
-            background: rgba(255,255,255,.03);
-            border: 1px solid rgba(139,92,246,.15);
+            color: #d1d5db;
+
+            background: rgba(255, 255, 255, .03);
+
+            border:
+                1px solid rgba(139, 92, 246, .15);
+
             border-radius: 15px;
+
             padding: 15px 20px;
             margin-bottom: 12px;
+
+            line-height: 1.8;
+
+            transition: .3s ease;
         }
 
-        .container-projeto h2 {
-            position: relative;
+        .container-projeto li:hover {
+            color: white;
+            transform: translateX(5px);
         }
 
-            .container-projeto h2::before {
-                content: "";
-                position: absolute;
-                left: -20px;
-                top: 50%;
-                width: 8px;
-                height: 8px;
-                transform: translateY(-50%);
-                border-radius: 50%;
-                background: #8b5cf6;
-                box-shadow: 0 0 12px #8b5cf6;
+        /* TECNOLOGIAS */
+        .techs {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 20px;
+        }
+
+        .techs span {
+            background: #8b5cf6;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            font-size: .9rem;
+            font-weight: 600;
+
+            transition: all .3s ease;
+        }
+
+        .techs span:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 10px rgba(139, 92, 246, .5);
+        }
+
+        /* GALERIA */
+        .titulo-galeria {
+            position: absolute;
+
+            right: 230px;
+            top: 100px;
+
+            color: #8b5cf6;
+
+            font-size: 1.5rem;
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+            text-shadow:
+                0 0 10px rgba(139, 92, 246, .4),
+                0 0 20px rgba(139, 92, 246, .2);
+        }
+
+        .galeria-projeto {
+            position: absolute;
+
+            right: 80px;
+            top: 180px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+
+            padding: 15px;
+
+            border:
+                1px solid rgba(139, 92, 246, .2);
+
+            border-radius: 20px;
+
+            background:
+                rgba(255, 255, 255, .02);
+
+            backdrop-filter: blur(5px);
+        }
+
+        .galeria-projeto a {
+            text-decoration: none;
+        }
+
+        .galeria-projeto img {
+            display: block;
+
+            width: 220px;
+            height: 140px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+            border:
+                2px solid #8b5cf6;
+
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .3);
+
+            cursor: zoom-in;
+
+            transition: all .4s ease;
+        }
+
+        .galeria-projeto img:hover {
+            transform: scale(1.05);
+
+            box-shadow:
+                0 0 25px rgba(139, 92, 246, .7);
+
+            border-color: #a855f7;
+        }
+
+        /* BOTÃO VOLTAR */
+        .btn-voltar {
+            display: inline-block;
+
+            margin-top: 40px;
+
+            padding: 14px 25px;
+
+            border: 2px solid #8b5cf6;
+            border-radius: 30px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 700;
+            letter-spacing: 1px;
+
+            box-shadow:
+                0 0 15px rgba(139, 92, 246, .15);
+
+            transition: .3s ease;
+        }
+
+        .btn-voltar:hover {
+            background: #8b5cf6;
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 15px #8b5cf6,
+                0 0 30px rgba(139, 92, 246, .5);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 1100px) {
+
+            .titulo-galeria {
+                position: static;
+                margin-top: 40px;
             }
 
-        .container-projeto {
-            background: radial-gradient( circle at top right, rgba(139,92,246,.08), transparent 25% ), radial-gradient( circle at bottom left, rgba(139,92,246,.05), transparent 25% ), #2b2b2b;
+            .galeria-projeto {
+                position: static;
+
+                margin-top: 20px;
+
+                width: fit-content;
+            }
+
+            .secao-projeto {
+                width: 100%;
+            }
         }
-         
 
+        @media (max-width: 700px) {
 
+            body {
+                padding: 10px;
+            }
+
+            .container-projeto {
+                width: 100%;
+                padding: 25px 18px;
+            }
+
+            .container-projeto h1 {
+                font-size: 2rem;
+            }
+
+            .container-projeto h2 {
+                font-size: 1.35rem;
+            }
+
+            .container-projeto p {
+                font-size: 1rem;
+                line-height: 1.8;
+                text-align: left;
+            }
+
+            .galeria-projeto {
+                width: 100%;
+
+                grid-template-columns: 1fr;
+            }
+
+            .galeria-projeto img {
+                width: 100%;
+                height: auto;
+            }
+        }
     </style>
 
 </head>
@@ -386,100 +480,132 @@
 
         <h1>🖥️ Implantação ZABBIX + GRAFANA</h1>
 
-        <h3 class="titulo-galeria">📸 Galeria do Projeto</h3>
+        <h3 class="titulo-galeria">
+            📸 Galeria do Projeto
+        </h3>
 
         <div class="galeria-projeto">
 
             <a href="img/Projetos/img1.jpeg" target="_blank">
-                <img src="img/Projetos/img1.jpeg" alt="Projeto">
+                <img src="img/Projetos/img1.jpeg" alt="Imagem do projeto Zabbix e Grafana">
             </a>
+
             <a href="img/Projetos/img2.jpeg" target="_blank">
-                <img src="img/Projetos/img2.jpeg" alt="Projeto">
+                <img src="img/Projetos/img2.jpeg" alt="Imagem do projeto Zabbix e Grafana">
             </a>
+
             <a href="img/Projetos/img3.jpeg" target="_blank">
-                <img src="img/Projetos/img3.jpeg" alt="Projeto">
+                <img src="img/Projetos/img3.jpeg" alt="Imagem do projeto Zabbix e Grafana">
             </a>
+
             <a href="img/Projetos/img4.jpeg" target="_blank">
-                <img src="img/Projetos/img4.jpeg" alt="Projeto">
+                <img src="img/Projetos/img4.jpeg" alt="Imagem do projeto Zabbix e Grafana">
             </a>
 
         </div>
 
 
         <div class="status-projeto">
-    <span>✅ Concluído</span>
-    <span>🏢 Ambiente Corporativo</span>
-    <span>📊 Monitoramento de Infraestrutura</span>
-</div>
 
-<div class="secao-projeto">
+            <span>✅ Concluído</span>
 
-    <h2>🎯 OBJETIVO</h2>
+            <span>🏢 Ambiente Corporativo</span>
 
-    <p>
-        Este projeto teve como objetivo melhorar a forma como a equipe de TI acompanha
-        o funcionamento dos servidores, equipamentos de rede e principais serviços da empresa.
-    </p>
+            <span>📊 Monitoramento de Infraestrutura</span>
 
-    <p>
-        Para isso, foram utilizadas as ferramentas Zabbix e Grafana. O Zabbix permite
-        acompanhar os equipamentos e gerar alertas quando algum problema é identificado,
-        enquanto o Grafana apresenta essas informações de forma visual, através de gráficos
-        e painéis.
-    </p>
+        </div>
 
-    <p>
-        Com a implantação dessas ferramentas, ficou mais fácil identificar falhas,
-        acompanhar o desempenho dos equipamentos e agir rapidamente em caso de problemas,
-        contribuindo para um ambiente de TI mais estável e confiável.
-    </p>
 
-</div>
+        <div class="secao-projeto">
 
-<h2>📋 ATIVIDADES REALIZADAS</h2>
+            <h2>🎯 OBJETIVO</h2>
 
-<ul>
-    <li>Implantação da ferramenta de monitoramento Zabbix</li>
-    <li>Implantação da ferramenta de visualização Grafana</li>
-    <li>Inclusão de servidores e equipamentos de rede no monitoramento</li>
-    <li>Criação de alertas para identificação de problemas</li>
-    <li>Monitoramento da disponibilidade dos principais equipamentos e serviços</li>
-    <li>Criação de painéis para visualização do ambiente de TI</li>
-    <li>Organização das informações de monitoramento em dashboards</li>
-    <li>Testes e validação do ambiente após a implantação</li>
-</ul>
+            <p>
+                Este projeto teve como objetivo melhorar a forma como a equipe de TI
+                acompanha o funcionamento dos servidores, equipamentos de rede e
+                principais serviços da empresa.
+            </p>
 
-<h2>🛠️ TECNOLOGIAS UTILIZADAS</h2>
+            <p>
+                Para isso, foram utilizadas as ferramentas Zabbix e Grafana.
+                O Zabbix permite acompanhar os equipamentos e gerar alertas quando
+                algum problema é identificado, enquanto o Grafana apresenta essas
+                informações de forma visual, através de gráficos e painéis.
+            </p>
 
-<div class="techs">
-    <span>Zabbix</span>
-    <span>Grafana</span>
-    <span>Linux</span>
-    <span>MySQL / MariaDB</span>
-    <span>SNMP</span>
-    <span>Zabbix Agent</span>
-    <span>Dashboards</span>
-    <span>Monitoramento de Rede</span>
-</div>
+            <p>
+                Com a implantação dessas ferramentas, ficou mais fácil identificar
+                falhas, acompanhar o desempenho dos equipamentos e agir rapidamente
+                em caso de problemas, contribuindo para um ambiente de TI mais
+                estável e confiável.
+            </p>
 
-<h2>📈 RESULTADO</h2>
+        </div>
 
-<p>
-    A implantação do Zabbix e Grafana trouxe maior controle e visibilidade sobre
-    a infraestrutura de TI, permitindo acompanhar servidores, equipamentos de rede
-    e serviços importantes em um único ambiente.
-</p>
 
-<p>
-    Com dashboards e alertas personalizados, tornou-se possível identificar
-    possíveis falhas com mais rapidez e acompanhar o desempenho dos equipamentos,
-    facilitando a atuação preventiva da equipe de TI e contribuindo para maior
-    estabilidade e disponibilidade do ambiente.
-</p>
+        <h2>📋 ATIVIDADES REALIZADAS</h2>
 
-<a href="index.html" class="btn-voltar">
-    ← Voltar ao Portfólio
-</a>
+        <ul>
+            <li>Implantação da ferramenta de monitoramento Zabbix</li>
+
+            <li>Implantação da ferramenta de visualização Grafana</li>
+
+            <li>Inclusão de servidores e equipamentos de rede no monitoramento</li>
+
+            <li>Criação de alertas para identificação de problemas</li>
+
+            <li>Monitoramento da disponibilidade dos principais equipamentos e serviços</li>
+
+            <li>Criação de painéis para visualização do ambiente de TI</li>
+
+            <li>Organização das informações de monitoramento em dashboards</li>
+
+            <li>Testes e validação do ambiente após a implantação</li>
+        </ul>
+
+
+        <h2>🛠️ TECNOLOGIAS UTILIZADAS</h2>
+
+        <div class="techs">
+
+            <span>Zabbix</span>
+
+            <span>Grafana</span>
+
+            <span>Linux</span>
+
+            <span>MySQL / MariaDB</span>
+
+            <span>SNMP</span>
+
+            <span>Zabbix Agent</span>
+
+            <span>Dashboards</span>
+
+            <span>Monitoramento de Rede</span>
+
+        </div>
+
+
+        <h2>📈 RESULTADO</h2>
+
+        <p>
+            A implantação do Zabbix e Grafana trouxe maior controle e visibilidade
+            sobre a infraestrutura de TI, permitindo acompanhar servidores,
+            equipamentos de rede e serviços importantes em um único ambiente.
+        </p>
+
+        <p>
+            Com dashboards e alertas personalizados, tornou-se possível identificar
+            possíveis falhas com mais rapidez e acompanhar o desempenho dos
+            equipamentos, facilitando a atuação preventiva da equipe de TI e
+            contribuindo para maior estabilidade e disponibilidade do ambiente.
+        </p>
+
+
+        <a href="index.html" class="btn-voltar">
+            ← Voltar ao Portfólio
+        </a>
 
     </div>
 
