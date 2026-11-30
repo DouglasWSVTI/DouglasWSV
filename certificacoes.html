@@ -16,7 +16,6 @@
         body {
             margin: 0;
             padding: 30px;
-
             min-height: 100vh;
 
             background:
@@ -29,10 +28,7 @@
 
             color: white;
 
-            font-family:
-                "Segoe UI",
-                Arial,
-                sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
 
@@ -55,9 +51,7 @@
                 ),
                 #1b1b1b;
 
-            border:
-                2px solid #7c3aed;
-
+            border: 2px solid #7c3aed;
             border-radius: 25px;
 
             box-shadow:
@@ -93,7 +87,6 @@
             color: #bdbdbd;
 
             font-size: 1.1rem;
-
             line-height: 1.7;
 
             text-align: center;
@@ -103,7 +96,6 @@
         .linha-certificacao {
             width: 300px;
             max-width: 80%;
-
             height: 4px;
 
             margin: 25px auto 50px auto;
@@ -125,7 +117,7 @@
 
 
         /* =========================
-           CERTIFICADOS
+           GRID DOS CERTIFICADOS
         ========================== */
 
         .certificados-container {
@@ -140,7 +132,9 @@
         }
 
 
-        /* CARD */
+        /* =========================
+           CARD
+        ========================== */
 
         .certificado-card {
             display: flex;
@@ -163,10 +157,16 @@
 
             border-radius: 20px;
 
-            transition: all .3s ease;
-
             box-shadow:
                 0 0 15px rgba(124, 58, 237, .10);
+
+            transition: all .3s ease;
+
+            opacity: 0;
+            transform: translateY(25px);
+
+            animation:
+                aparecer .7s ease forwards;
         }
 
 
@@ -180,11 +180,25 @@
         }
 
 
-        /* IMAGEM */
+        .certificado-card:nth-child(1) {
+            animation-delay: .1s;
+        }
 
-        .certificado-card a {
+        .certificado-card:nth-child(2) {
+            animation-delay: .3s;
+        }
+
+        .certificado-card:nth-child(3) {
+            animation-delay: .5s;
+        }
+
+
+        /* =========================
+           IMAGEM DO CERTIFICADO
+        ========================== */
+
+        .certificado-card > a:first-child {
             display: block;
-
             width: 100%;
         }
 
@@ -199,9 +213,7 @@
 
             background: #161616;
 
-            border:
-                2px solid #7c3aed;
-
+            border: 2px solid #7c3aed;
             border-radius: 14px;
 
             cursor: zoom-in;
@@ -230,6 +242,10 @@
             padding-top: 20px;
 
             text-align: center;
+
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
         }
 
 
@@ -248,17 +264,20 @@
             color: #aaa;
 
             font-size: .9rem;
-
             line-height: 1.5;
+
+            flex-grow: 1;
         }
 
 
         /* =========================
-           BOTÃO VER CERTIFICADO
+           BOTÃO CERTIFICADO
         ========================== */
 
         .btn-certificado {
-            display: inline-block;
+            display: block;
+
+            width: 100%;
 
             margin-top: 18px;
             padding: 10px 18px;
@@ -266,13 +285,12 @@
             color: white;
 
             text-decoration: none;
+            text-align: center;
 
             font-size: .85rem;
             font-weight: 700;
 
-            border:
-                1px solid #7c3aed;
-
+            border: 1px solid #7c3aed;
             border-radius: 25px;
 
             background:
@@ -308,7 +326,6 @@
             max-width: 100%;
 
             margin: 45px auto 0 auto;
-
             padding: 14px 20px;
 
             background:
@@ -316,9 +333,7 @@
 
             color: white;
 
-            border:
-                2px solid #7c3aed;
-
+            border: 2px solid #7c3aed;
             border-radius: 30px;
 
             text-align: center;
@@ -326,8 +341,6 @@
 
             font-size: 1rem;
             font-weight: 700;
-
-            cursor: pointer;
 
             transition: all .3s ease;
 
@@ -350,45 +363,16 @@
            ANIMAÇÃO
         ========================== */
 
-        .certificado-card {
-            opacity: 0;
-
-            transform: translateY(25px);
-
-            animation:
-                aparecer .7s ease forwards;
-        }
-
-
-        .certificado-card:nth-child(1) {
-            animation-delay: .1s;
-        }
-
-
-        .certificado-card:nth-child(2) {
-            animation-delay: .3s;
-        }
-
-
-        .certificado-card:nth-child(3) {
-            animation-delay: .5s;
-        }
-
-
         @keyframes aparecer {
 
             from {
                 opacity: 0;
-
-                transform:
-                    translateY(25px);
+                transform: translateY(25px);
             }
 
             to {
                 opacity: 1;
-
-                transform:
-                    translateY(0);
+                transform: translateY(0);
             }
 
         }
@@ -481,7 +465,6 @@
 
             .certificado {
                 height: auto;
-
                 max-height: 520px;
             }
 
@@ -504,7 +487,9 @@
     <main class="container">
 
 
-        <!-- CABEÇALHO -->
+        <!-- =========================
+             CABEÇALHO
+        ========================== -->
 
         <h1 class="titulo-certificacoes">
             🏆 Minhas Certificações
@@ -520,19 +505,23 @@
         <div class="linha-certificacao"></div>
 
 
-
-        <!-- CERTIFICADOS -->
+        <!-- =========================
+             CERTIFICADOS
+        ========================== -->
 
         <div class="certificados-container">
 
 
-            <!-- ZABBIX -->
+            <!-- =====================
+                 ZABBIX
+            ====================== -->
 
             <div class="certificado-card">
 
                 <a
                     href="certificados/zabbix.pdf"
                     target="_blank"
+                    rel="noopener noreferrer"
                 >
 
                     <img
@@ -555,9 +544,11 @@
                         e serviços de TI.
                     </p>
 
+
                     <a
                         href="certificados/zabbix.pdf"
                         target="_blank"
+                        rel="noopener noreferrer"
                         class="btn-certificado"
                     >
                         VER CERTIFICADO
@@ -568,14 +559,16 @@
             </div>
 
 
-
-            <!-- AZ-900 -->
+            <!-- =====================
+                 MICROSOFT AZ-900
+            ====================== -->
 
             <div class="certificado-card">
 
                 <a
                     href="certificados/az900.pdf"
                     target="_blank"
+                    rel="noopener noreferrer"
                 >
 
                     <img
@@ -598,9 +591,11 @@
                         e serviços Microsoft Azure.
                     </p>
 
+
                     <a
                         href="certificados/az900.pdf"
                         target="_blank"
+                        rel="noopener noreferrer"
                         class="btn-certificado"
                     >
                         VER CERTIFICADO
@@ -611,18 +606,20 @@
             </div>
 
 
-
-            <!-- FORTINET -->
+            <!-- =====================
+                 FORTINET
+            ====================== -->
 
             <div class="certificado-card">
 
                 <a
-                    href="certificados/cert.pdf"
+                    href="certificados/certi.pdf"
                     target="_blank"
+                    rel="noopener noreferrer"
                 >
 
                     <img
-                        src="cert.jpg"
+                        src="certi.png"
                         alt="Certificação Fortinet"
                         class="certificado"
                     >
@@ -641,9 +638,11 @@
                         firewall e proteção perimetral.
                     </p>
 
+
                     <a
-                        href="certificados/cert.pdf"
+                        href="certificados/certi.pdf"
                         target="_blank"
+                        rel="noopener noreferrer"
                         class="btn-certificado"
                     >
                         VER CERTIFICADO
@@ -657,8 +656,9 @@
         </div>
 
 
-
-        <!-- VOLTAR -->
+        <!-- =========================
+             VOLTAR
+        ========================== -->
 
         <a
             href="index.html"
